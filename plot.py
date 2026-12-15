@@ -2,7 +2,9 @@ import numpy as np,json
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-a=np.genfromtxt('trade/validation_curve.csv',delimiter=',',names=True)
+from selection import load_curve, choose
+a=load_curve()
+original,selected=choose(a)
 fig,ax=plt.subplots(1,2,figsize=(11,4.7))
 fig.subplots_adjust(top=.77,bottom=.18,wspace=.22)
 fig.suptitle('Dose and pattern fidelity on 36 validation layouts',fontsize=17,weight='bold',y=.96)
@@ -10,8 +12,8 @@ fig.text(.5,.835,'64 candidate settings     /     Blue line shows the best IoU a
 for j,(key,title) in enumerate([('nominal','Nominal process'),('random','Randomized process')]):
     p=ax[j];x=a['dose'];y=a[key];ix=x.argsort()
     p.scatter(x,y,s=17,color='#90a9bc');p.step(x[ix],np.maximum.accumulate(y[ix]),where='post',color='#126198')
-    p.scatter(x[0],y[0],s=90,facecolors='none',edgecolors='#222222',label='Original')
-    p.scatter(x[57],y[57],s=80,color='#ee6822',marker='D',label='Selected',zorder=4)
+    p.scatter(x[original],y[original],s=90,facecolors='none',edgecolors='#222222',label='Original')
+    p.scatter(x[selected],y[selected],s=80,color='#ee6822',marker='D',label='Selected',zorder=4)
     p.set(title=title,xlabel='Mean normalized dose',ylabel='Mean IoU',ylim=(0,.95 if j==0 else .55))
     p.legend(loc='upper left',frameon=False);p.spines[['right','top']].set_visible(False)
 fig.savefig('trade/curve.png',dpi=180)

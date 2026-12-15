@@ -26,7 +26,7 @@ The Selected U-Net used 83% more mean dose than Physics 35 on held-out layouts a
 ## Interactive lab
 [Open the live simulator](https://aem2026-molina-luna.github.io/TwinLitho-AEM/) · [Open the research notebook](TwinLitho_AEM.ipynb)
 
-**Offline** — Download the repository with Code → Download ZIP and extract it. Open index.html or double-click Launch.bat on Windows. The interactive comparison runs locally without Python. Select any of 20 benchmark layouts, change exposure gain, core width or drift and export both sets of maps as JSON. The page uses fixed plans and computes development live.
+**Offline** — Download the repository with Code → Download ZIP and extract it. Open index.html or double-click Launch.bat on Windows. The interactive comparison runs locally without Python. Select any of 20 benchmark layouts, change exposure gain, core width or drift and export both sets of maps as JSON. The page uses fixed plans and computes development live. JSON exports use the TwinLitho-AEM.simulated-maps schema, version 1. Reshape each flattened map in row-major order using shape. The pitch_nm and units fields specify the physical scale and errorKey decodes the error map.
 
 **New layouts** — Install the dependencies below, then install JupyterLab with python -m pip install jupyterlab in the same environment. Run python -m jupyterlab TwinLitho_AEM.ipynb and edit the family and seed. The notebook runs the actual CPU checkpoint.
 
@@ -50,15 +50,17 @@ $env:OPENBLAS_NUM_THREADS="1"
 .\.venv\Scripts\python.exe verify.py
 ~~~
 
+**Linux and macOS.** The exact torch==2.15.0+cpu wheel uses the PyTorch CPU index in requirements.txt. Keep that index on Linux to avoid downloading large CUDA dependencies. macOS may lack a compatible +cpu wheel. Use a supported Linux environment to reproduce the pinned build if the wheel is unavailable. The browser demo runs without PyTorch.
+
 On Linux use python3.11 -m venv .venv, export OPENBLAS_NUM_THREADS=1 and substitute .venv/bin/python for the Windows executable. Installation requires network access. Evaluation uses only local files. Run in a copy to preserve submitted outputs. score.py replaces the benchmark, summary, all_scores and plans files. Timing varies. verify.py recomputes scores and writes trade/SEM_forward.json and trade/STEM_forward.json after importing the corresponding bowtie JSON exports. It checks simulated delivery and recipe lengths. No microscope is connected.
 
 ## Retraining and experiments
 Use the environment above and run scripts from the root with its Python executable.
 
 1. Optional generate.py rebuilds train.npz and validation.npz using seed 427. Lines, dots and rings use seeds 0–63 for training and 500–511 for validation. Each target has nominal parameters and four independent draws of core width (0.85–1.45 nm), gain (0.82–1.18), integer dx (0–4) and dy (−3 to 1). The included nominal dose labels are unused by training. check.py checks the differentiable simulator.
-2. train.py trains for 30 epochs with seed 42, AdamW, batch size 16 and cosine learning rate 0.004 to 0.0004. It replaces best.pt and history.csv. The reported model uses epoch 25 and scale 1.0. Floating-point differences may alter model selection. score.py fixes the submitted cutoff and gain. For exact predictions use the packaged checkpoint.
-3. sweep.py reproduces the validation grid and fresh tests, writing trade/ and the virtual examples. It selects by validation alone. dots.py then dot_check.py run the separate virtual correction study. plot.py regenerates the supporting plots. verify.py replays exported plans. See evidence/GUIDE.md for the sweep protocol. The shared process draws use seed 8741.
-4. robustness.py and second.py reproduce the earlier, unfiltered U-Net dose controls in robust/ and second/. See evidence/METHODS.md. maps.py makes the earlier failure panel. These are supporting experiments, separate from the final score table. The report shows the submitted model's failure cases.
+2. train.py trains for 30 epochs with seed 42, AdamW, batch size 16 and cosine learning rate 0.004 to 0.0004. It replaces best.pt and history.csv. The reported model uses epoch 25 and scale 1.0. Floating-point differences may alter model selection. In this checkout, score.py and plot.py select the minimum-dose setting retaining at least 98% of both validation scores. They read trade/validation_curve.csv or its archived copy and verify the submitted gain and cutoff. For exact predictions use the packaged checkpoint.
+3. sweep.py reproduces the validation grid and fresh tests, writing trade/ and the virtual examples. It selects by validation alone. dots.py then dot_check.py run the separate virtual correction study. plot.py regenerates the supporting plots. verify.py replays exported plans. See [the sweep guide](evidence/GUIDE.md) for the sweep protocol. The shared process draws use seed 8741.
+4. robustness.py and second.py reproduce the earlier, unfiltered U-Net dose controls in robust/ and second/. See [the dose-control methods](evidence/METHODS.md). maps.py makes the earlier failure panel. These are supporting experiments, separate from the final score table. The report shows the submitted model's failure cases.
 5. The benchmark splits use lines/dots/rings 100–103, bowtie 200–207 and the original 12 masks under shifted conditions. The reference baseline run uses the organizer notebook with seed 2026. Its repository, license and submission instructions are linked below. To regenerate baseline.csv use the original notebook's results/benchmark.csv before running score.py.
 
 ## Sources

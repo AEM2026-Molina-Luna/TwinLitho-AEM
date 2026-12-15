@@ -56,7 +56,7 @@ let exported
 function render(){
  let id=el('case').value,[bits,...doses]=data[id],t=Array.from(bits,Number),p=inputs.map(s=>{s.previousElementSibling.value=s.value;return +s.value})
  for(let k in presets)el(k).setAttribute('aria-pressed',String(p.every((v,i)=>v===presets[k][i])))
- exported={layout:id,process:Object.fromEntries(keys.map((k,i)=>[k,p[i]])),shape:[80,80],order:'row-major',errorKey:['background','missed','excess','overlap'],target:t}
+ exported={schema:'TwinLitho-AEM.simulated-maps',version:1,pitch_nm:0.5,units:{core_nm:'nm',gain:'dimensionless',dx_px:'pixels',dy_px:'pixels',dose:'normalized dose',meanDose:'normalized dose',exposure:'threshold multiples',target:'binary',developed:'binary',error:'errorKey index',iou:'fraction',dice:'fraction'},layout:id,process:Object.fromEntries(keys.map((k,i)=>[k,p[i]])),shape:[80,80],order:'row-major',errorKey:['background','missed','excess','overlap'],target:t}
  let warnings=[]
  doses.forEach((s,i)=>{
  let r=simulate(t,unpack(s),p);exported[names[i]]=r

@@ -24,4 +24,4 @@ for row,(i,key,shifted) in enumerate([(12,'Original',0),(12,'Scaled',0),(12,'Ref
     fig.text(.035,y-.042,a['ids'][i].replace('_',' ').title()+(' · shift' if shifted else '')+f'\nMean dose  {d.mean():.3f}\nPeak  {e.max():.3f}\nIoU  {score:.3f}',fontsize=10,linespacing=1.4)
 for x,col,title in [(.25,'#d2472d','Missed target'),(.49,'#007a93','Excess exposure'),(.76,'#526077','Overlap')]:fig.text(x,.035,title,color=col,weight='bold')
 fig.savefig(out/'maps.png',dpi=180)
-fig.savefig('../preview.png',dpi=65)
+fig.savefig(out/'preview.png',dpi=65)

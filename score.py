@@ -1,10 +1,12 @@
 from evaluate import *
 from twinlitho import geometry,metrics
 from time import perf_counter
+from selection import parameters
+GAIN, CUTOFF = parameters()
 def final_plan(net,t,scale):
-    x=torch.tensor(t[None,None],dtype=torch.float32)
+
     a=predict(net,t,scale)
-    return np.where(a>=.25,np.minimum(4,a*1.04),0.)
+    return np.where(a>=CUTOFF,np.minimum(4,a*GAIN),0.)
 if __name__=='__main__':
     ck=torch.load('best.pt',map_location='cpu',weights_only=True)
     print(ck['epoch'],ck['scale'],ck['score'])
