@@ -15,7 +15,16 @@ Given a target mask, a compact U-Net predicts an electron dose map. A differenti
 
 The selected model used 83% more mean dose than the physics optimizer on held-out layouts. The earlier unfiltered network lost its advantage at equal dose. All results are synthetic. Virtual recipes are for simulation only.
 
-For a complete local copy, extract the linked submission archive into a new directory. It includes the supporting experiment folders, virtual recipes and documentation.
+## Interactive lab
+[Open the live simulator](https://aem2026-molina-luna.github.io/TwinLitho-AEM/) · [Open the research notebook](TwinLitho_AEM.ipynb)
+
+**Offline** — Download the repository with Code → Download ZIP and extract it. Open index.html or double-click Launch.bat on Windows. The interactive comparison runs locally without Python. Select any of 20 benchmark layouts, change exposure gain, core width or drift and export both sets of maps as JSON. The page uses fixed plans and computes development live.
+
+**New layouts** — Install the dependencies below, then install JupyterLab with python -m pip install jupyterlab in the same environment. Run python -m jupyterlab TwinLitho_AEM.ipynb and edit the family and seed. The notebook runs the actual CPU checkpoint.
+
+**Verification** — Run verify.py directly in the repository after installing dependencies. Keep the submission ZIP in place. The script restores the four required virtual inputs if absent. To regenerate index.html from the plans run python build_site.py and then node test.cjs with Node 24 to compare all 64 plan and condition combinations against the benchmark.
+
+For a complete local copy of the original submission, extract the linked submission archive into a new directory. It includes the supporting experiment folders, virtual recipes and documentation.
 
 ## Results and files
 
@@ -50,4 +59,5 @@ https://github.com/KenanElibol/TwinLitho/tree/4c700ebe5be15c9183bb29e1906d1e61ea
 https://github.com/KenanElibol/TwinLitho/blob/4c700ebe5be15c9183bb29e1906d1e61eaaa2b5f/docs/SUBMISSION.md
 
 The study uses synthetic data only. AI assistance was used for development, analysis and preparation of the report.
+
 

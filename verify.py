@@ -21,7 +21,15 @@ for r in rows:
     scores=metrics(TwinLitho(p).forward(d)>=1,geometry(f,int(i)),.5)
     for k,value in dict(scores,mean_dose=d.mean()).items():
         assert np.isclose(value,float(r[k]),equal_nan=True)
+# Restore just the four virtual inputs when using a flat GitHub checkout.
+from zipfile import ZipFile
 for mode in ['SEM','STEM']:
+    for ext in ['json','csv']:
+        src = Path('trade') / (mode + '_bowtie.' + ext)
+        if not src.exists():
+            src.parent.mkdir(exist_ok=True)
+            with ZipFile('TwinLitho_AEM_TU_Darmstadt.zip') as archive:
+                src.write_bytes(archive.read(src.as_posix()))
     path=Path('trade')/(mode+'_bowtie.json')
     s,t,d=v.load_result(path)
     saved=json.loads(path.read_text())
