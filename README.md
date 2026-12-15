@@ -7,13 +7,21 @@ Microscopy Hackathon 3 · TwinLitho · Challenge 3.21
 
 Given a target mask, a compact U-Net predicts an electron dose map. A differentiable simulator models scattering, drift and development during training. The same nominal plan is tested under shifted conditions.
 
-| Mean IoU | Held-out layouts | Unseen bowties | Process shift |
-|---|---:|---:|---:|
-| Physics, 35 steps | 0.320 | 0.795 | 0.082 |
-| Supplied ML | 0.207 | 0.794 | 0.097 |
-| **Selected U-Net** | **0.850** | **0.945** | **0.261** |
+## Submitted benchmark
 
-The selected model used 83% more mean dose than the physics optimizer on held-out layouts. The earlier unfiltered network lost its advantage at equal dose. All results are synthetic. Virtual recipes are for simulation only.
+Each cell gives mean IoU / mean normalized dose from [summary.csv](summary.csv). The shift reuses the held-out plans.
+
+| Method | Held-out layouts | Unseen bowties | Process shift |
+|---|---:|---:|---:|
+| Physics, 35 steps | 0.320 / 0.331 | 0.795 / 0.239 | 0.082 / 0.331 |
+| Supplied ML | 0.207 / 0.311 | 0.794 / 0.296 | 0.097 / 0.311 |
+| **Selected U-Net** | **0.850 / 0.606** | **0.945 / 0.548** | **0.261 / 0.606** |
+
+The Selected U-Net used 83% more mean dose than Physics 35 on held-out layouts and 2.29× its dose on bowties. The public shift (core 1.35 nm, gain 0.87, drift +4 and 0 pixels) lies inside the training ranges. All results are synthetic. Virtual recipes are for simulation only.
+
+## Post-submission analysis, unpublished
+
+[Equal-dose controls and out-of-range process shifts](followup/FOLLOWUP.md) documents the follow-up experiments separately from the submitted scores.
 
 ## Interactive lab
 [Open the live simulator](https://aem2026-molina-luna.github.io/TwinLitho-AEM/) · [Open the research notebook](TwinLitho_AEM.ipynb)
