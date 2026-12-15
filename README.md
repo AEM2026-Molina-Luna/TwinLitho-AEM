@@ -1,6 +1,6 @@
 # Physics-informed inverse electron-beam lithography
 
-**Leopoldo Molina-Luna and Daniel Vasquez** · AEM, TU Darmstadt  
+**Leopoldo Molina-Luna and Daniel Vásquez** · AEM, TU Darmstadt  
 Microscopy Hackathon 3 · TwinLitho · Challenge 3.21
 
 [Scientific report](Report.pdf) · [Benchmark predictions](benchmark.csv) · [All metrics](summary.csv) · [Complete reproducible archive](TwinLitho_AEM_TU_Darmstadt.zip)
